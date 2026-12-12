@@ -1,24 +1,82 @@
-# GitHub Dashboard Starter
+# Housing Liquidity Risk Index — dashboard
 
-I want to create a new project: Empty dashboard app, will be built from GitHub
+A public dashboard for the thesis *A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal*
+(Nova SBE Field Lab). It shows the full-window index (regions, mainland, municipalities), its components,
+the forecasting results (Model A, Model B) and the scenarios. Visitors can also re-run the index and the
+ridge forecasts with other settings, in their browser.
 
-This project was built with [Lovable](https://lovable.dev).
+With the default settings every page shows the thesis results ("Official specification" badge). Any
+change of specification shows a persistent banner — *Exploratory run — not a thesis result. The thesis
+specification was fixed before results were seen.* — with a **Reset to official** button.
 
-## Build with Lovable
+The project is hosted on [Lovable](https://lovable.dev/projects/6b683dad-a5e4-4c43-9518-f7d8983534cd)
+and built here: pushing to `main` syncs it back to Lovable.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/6b683dad-a5e4-4c43-9518-f7d8983534cd).
+## The rule
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+**Anything that changes a calculation is done here, in this repository, with the tests run — never in
+the Lovable editor.** That covers `src/engine/`, `public/data/` and `src/lib/derive.ts`. Lovable is fine
+for layout, text and styling.
+
+## Pages
+
+| Route | Content |
+|---|---|
+| `/` | Overview: mainland index, latest quarter per region, how to read the ruler |
+| `/explorer` | Index explorer: level, components, weights, minimum components, flag threshold, period; heatmap, breadth, ranking |
+| `/components` | The score of each component by unit and quarter |
+| `/forecasting` | Official Model A / Model B results (ridge and gradient boosting, municipal extension read-only), then an interactive ridge panel (regional) |
+| `/scenarios` | Official scenarios, then your own ridge scenario |
+| `/method` | Sources, rules, naming, data manifest |
+| `/validation` | Hidden page: the engine against the official outputs, in the browser |
+
+Every chart has a table view and PNG and CSV downloads.
+
+## Data
+
+The app reads static JSON files in `public/data/`, written by
+`liquidity_risk_index/export_dashboard_data.ipynb` in the thesis folder. They hold **derived data only**:
+component scores as exact integers on the ruler (`k` and the ruler size `N`; score = k / 2N), the index,
+changes of the macro variables, and the saved model outputs. No raw SIR value (prices, times, discounts,
+listings, sales counts) is in any file: the data is licensed, and anything in a published app can be
+downloaded. The notebook refuses to write a file that contains a raw field.
+
+To regenerate the data after a change in the thesis:
+
+1. Run `liquidity_risk_index/export_dashboard_data.ipynb` top to bottom (Python 3.12, pandas 2.3.2,
+   numpy 2.1.3, scikit-learn 1.6.1, scipy 1.16.2). Its asserts check the export against the official
+   outputs: the index, the simple reference and realised value, the macro columns, the README's Model A
+   verdict and the gradient-boosting forecasts. If one fails, it stops.
+2. Run `bun run test` here.
+3. Commit `public/data/` together with any engine change.
+
+`public/data/manifest.json` records the date, the package versions, the settings and the SHA-256 of every
+file read.
+
+## Code
+
+```
+src/engine/       pure TypeScript, no React: index, score cube, ridge, rounds and verdicts, scenarios
+src/engine/__tests__/   Vitest: the engine against the official outputs
+src/lib/          data loading, the specification state, palette, glue between engine and pages
+src/components/   charts (viz/), controls, page layout
+src/routes/       one file per page (TanStack Start file routes; routeTree.gen.ts is generated)
+```
+
+The ridge regression reproduces `ml_v4.py` exactly (standardisation with ddof 0, scikit-learn's centring,
+α = 1, logit target clipped to [0.01, 0.99]). Gradient boosting is not recomputed in the browser: the
+combinations offered are precomputed in Python (`gb_menu.json`); others show ridge only.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need [Bun](https://bun.sh).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev      # local server; the address is printed in the terminal
+bun run test     # Vitest: engine against the official outputs, within 1e-9 (index) and 1e-6 (models)
+bun run build
 ```
+
+Before pushing to `main`: `bun run test` and `bun run build` must pass, and `bunx tsc --noEmit` must be
+clean. Never force-push or rewrite pushed history (see `AGENTS.md`).
