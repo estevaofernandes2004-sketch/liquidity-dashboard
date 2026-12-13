@@ -54,11 +54,17 @@ export function TimeChart({
     }),
   );
   const ticks = periods.filter((p) => p.endsWith("Q1"));
+  // room for the longest end label (12px text, about 7px per character), at least 110px
+  const longest = Math.max(
+    0,
+    ...series.filter((s) => s.endLabel !== false).map((s) => s.label.length),
+  );
+  const rightMargin = Math.max(110, Math.ceil(longest * 7 + 14));
   const labelDy = dodgeLabels(data, series, lastIdx, yDomain, height);
   return (
     <div style={{ width: "100%", height }}>
       <ResponsiveContainer>
-        <LineChart data={data} margin={{ top: 10, right: 110, bottom: 10, left: 10 }}>
+        <LineChart data={data} margin={{ top: 10, right: rightMargin, bottom: 10, left: 10 }}>
           <CartesianGrid stroke={TEXT.grid} vertical={false} />
           {episodes &&
             EPISODES.filter((e) => periods.includes(e.from) && periods.includes(e.to)).map((e) => (

@@ -51,7 +51,7 @@ const ser = (a: Series[], j: number): Series => a[j] ?? [];
 const snap = (x: number) => (Math.abs(x) < 1e-12 ? 0 : x);
 
 function ExplorerBody({ d }: { d: DataBundle }) {
-  const { spec, official } = useSpec();
+  const { spec } = useSpec();
   const periods = d.scores.periods;
   const [level, setLevel] = useState<Level>("regional");
   const [from, setFrom] = useState(periods[0]!);
@@ -124,13 +124,14 @@ function ExplorerBody({ d }: { d: DataBundle }) {
     }
     return row;
   });
-  // symmetric axis for the difference chart; ±0.05 when the specification is the official one
+  // symmetric axis for the difference chart; no chart when every difference is zero
   let diffMax = 0;
   for (const r of lineData)
     for (const l of lines) {
       const v = r[`${l.key}_diff`];
       if (typeof v === "number") diffMax = Math.max(diffMax, Math.abs(v));
     }
+  const noDifference = lines.length > 0 && diffMax === 0; // the index equals the thesis index
   diffMax = diffMax === 0 ? 0.05 : Math.ceil(diffMax * 20) / 20;
   const series: SeriesDef[] = lines.flatMap((l) =>
     l.oldBorders
@@ -172,9 +173,10 @@ function ExplorerBody({ d }: { d: DataBundle }) {
     [d, spec, level, breadthLevel, L],
   );
   const heatRegions = [...new Set(M.units.map((u) => u.sirRegion ?? u.region))];
+  const heatSel = heatRegions.includes(heatRegion) ? heatRegion : "all"; // a region not in this set falls back to all
   const heatRows = M.units
     .map((u, j) => ({ u, v: ser(M.series, j) }))
-    .filter((x) => (heatRegion === "all" ? true : (x.u.sirRegion ?? x.u.region) === heatRegion))
+    .filter((x) => (heatSel === "all" ? true : (x.u.sirRegion ?? x.u.region) === heatSel))
     .filter((x) => x.v.some((v) => v !== null))
     .sort(
       (a, b) =>
@@ -189,6 +191,9 @@ function ExplorerBody({ d }: { d: DataBundle }) {
   const blk = breadthLevel === "dense" ? d.scores.municipal_dense : d.scores.municipal_national;
   const br = breadth(B.series, blk.units, spec.threshold, periods.length);
   const brRegions = d.scores.regional.units.filter((r) => br[r]);
+  // the dense set has no Norte municipalities outside SIR AM Porto
+  const brLabel = (r: string) =>
+    breadthLevel === "dense" && r === "Norte" ? "Norte (AM Porto only)" : r;
   const brData = win.map((p) => ({
     period: p,
     ...Object.fromEntries(brRegions.map((r) => [r, br[r]?.share[periods.indexOf(p)] ?? null])),
@@ -322,19 +327,39 @@ function ExplorerBody({ d }: { d: DataBundle }) {
             ...Object.fromEntries(lines.map((l) => [l.label, r[`${l.key}_diff`]])),
           }))}
           csvName={`difference_vs_official_${level}`}
-          legend={lines.map((l) => ({ label: l.label, color: l.color }))}
-          note={
-            official ? "Official specification: the difference is zero by construction." : undefined
+          legend={
+            noDifference || !lines.length
+              ? []
+              : lines.map((l) => ({ label: l.label, color: l.color }))
           }
+          png={!noDifference && lines.length > 0}
         >
-          <TimeChart
-            data={lineData}
-            series={lines.map((l) => ({ key: `${l.key}_diff`, label: l.label, color: l.color }))}
-            yDomain={[-diffMax, diffMax]}
-            yLabel="difference"
-            refLine={{ y: 0, label: "0" }}
-            height={240}
-          />
+          {noDifference ? (
+            <div className="rounded-md bg-muted/50 px-4 py-8 text-center text-base text-foreground">
+              <p className="font-medium">
+                This specification gives the same index as the thesis, so there is no difference.
+              </p>
+              <p className="mt-1 text-muted-foreground">
+                Play with the components or the weights on the left (for example, untick one
+                component) to see how the index differs from the official results.
+              </p>
+            </div>
+          ) : lines.length ? (
+            <TimeChart
+              data={lineData}
+              series={lines.map((l) => ({ key: `${l.key}_diff`, label: l.label, color: l.color }))}
+              yDomain={[-diffMax, diffMax]}
+              yLabel="difference"
+              refLine={{ y: 0, label: "0" }}
+              height={240}
+            />
+          ) : (
+            <p className="py-10 text-center text-muted-foreground">
+              {isMuni(level)
+                ? "Choose up to three municipalities on the left."
+                : "Choose at least one region."}
+            </p>
+          )}
         </ChartFrame>
 
         <ChartFrame
@@ -344,10 +369,14 @@ function ExplorerBody({ d }: { d: DataBundle }) {
               Rows: municipalities, grouped by SIR region; blank: no score.
               <select
                 className="rounded-md border border-input bg-background px-2 py-0.5 text-sm"
-                value={heatRegion}
+                value={heatSel}
                 onChange={(e) => setHeatRegion(e.target.value)}
               >
-                <option value="all">all SIR regions</option>
+                <option value="all">
+                  {muniLevel === "dense"
+                    ? "All dense-set regions (AM Lisboa, AM Porto, Algarve)"
+                    : "All SIR regions"}
+                </option>
                 {heatRegions.map((r) => (
                   <option key={r}>{r}</option>
                 ))}
@@ -367,13 +396,17 @@ function ExplorerBody({ d }: { d: DataBundle }) {
         <ChartFrame
           title={`Breadth: share of municipalities above ${spec.threshold} — ${LEVEL_LABEL[breadthLevel]}`}
           subtitle="Share of the scored municipalities of each region whose index is above the flag threshold (AM Porto counts in Norte)."
-          csv={brData}
+          csv={brData.map((row) =>
+            Object.fromEntries(
+              Object.entries(row).map(([k, v]) => [k === "period" ? k : brLabel(k), v]),
+            ),
+          )}
           csvName={`breadth_${breadthLevel}`}
-          legend={brRegions.map((r) => ({ label: r, color: regionColor(r) }))}
+          legend={brRegions.map((r) => ({ label: brLabel(r), color: regionColor(r) }))}
         >
           <TimeChart
             data={brData}
-            series={brRegions.map((r) => ({ key: r, label: r, color: regionColor(r) }))}
+            series={brRegions.map((r) => ({ key: r, label: brLabel(r), color: regionColor(r) }))}
             yLabel="share above the threshold"
             digits={2}
           />
