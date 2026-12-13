@@ -120,8 +120,8 @@ function MethodPage() {
             <b>Model A</b>: 10 inputs, the score of each component at t and its change since t−4.{" "}
             <b>Model B</b> adds one variable as two columns: fwd (its change during the forecast
             year, a conditional forecast) and chg (its change in the year before). The thesis has
-            four Model B variables: mortgage rate and unemployment (Estêvão Fernandes), foreign
-            demand and credit standards (António Santos).
+            four Model B variables: foreign demand and credit standards (António Santos), mortgage
+            rate and unemployment (Estêvão Fernandes).
           </li>
           <li>
             Ridge (α = 1, inputs standardised on the training rows) and gradient boosting (depth 2,

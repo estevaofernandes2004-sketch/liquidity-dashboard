@@ -140,14 +140,14 @@ function Landing() {
       {/* credits */}
       <section className="mt-12 border-t border-border pt-6 text-base text-muted-foreground">
         <p>
-          This tool is a by-product of the master's thesis written by Estêvão Fernandes and António
-          Santos at Nova SBE (Field Lab), under the supervision of Miguel Matos.
+          This tool is a by-product of the master's thesis written by António Santos and Estêvão
+          Fernandes at Nova SBE (Field Lab), under the supervision of Miguel Matos.
         </p>
         <p>
           Nova SBE Field Lab thesis,{" "}
           <i>A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal</i>.
         </p>
-        <p>Authors: Estêvão Fernandes and António Santos. Advisor: Miguel Matos.</p>
+        <p>Authors: António Santos and Estêvão Fernandes. Advisor: Miguel Matos.</p>
         <p>
           Data: INE, Confidencial Imobiliário (SIR – Sistema de Informação Residencial), Banco de
           Portugal (BPstat), ECB.

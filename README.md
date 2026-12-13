@@ -1,7 +1,7 @@
 # Portugal Housing Liquidity Tool
 
 A public dashboard for the thesis _A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal_
-(Nova SBE Field Lab; Estêvão Fernandes and António Santos, advisor Miguel Matos). It shows the full-window index (regions, mainland, municipalities), its components,
+(Nova SBE Field Lab; António Santos and Estêvão Fernandes, advisor Miguel Matos). It shows the full-window index (regions, mainland, municipalities), its components,
 the forecasting results (Model A, and Model B with the four thesis variables: mortgage rate, unemployment,
 foreign demand, credit standards) and the scenarios. Visitors can also re-run the index and the
 ridge forecasts with other settings, in their browser.

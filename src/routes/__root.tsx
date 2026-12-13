@@ -88,7 +88,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "A machine-learning-based housing liquidity risk index for mainland Portugal: regions, municipalities, forecasts and scenarios (Nova SBE thesis).",
       },
-      { name: "author", content: "Estêvão Fernandes and António Santos" },
+      { name: "author", content: "António Santos and Estêvão Fernandes" },
       { property: "og:title", content: "Portugal Housing Liquidity Tool" },
       {
         property: "og:description",
