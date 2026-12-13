@@ -16,6 +16,16 @@ export interface Check {
   note?: string | undefined;
 }
 
+/** The four Model B variables of the thesis (model_b_<key>.ipynb). */
+export const THESIS_VARS = ["rate", "unemployment", "foreign_investment", "credit_standards"];
+const VAR_NAME: Record<string, string> = {
+  rate: "mortgage rate",
+  unemployment: "unemployment",
+  foreign_investment: "foreign demand",
+  credit_standards: "credit standards",
+};
+const vn = (v: string) => VAR_NAME[v] ?? v;
+
 const TOL_INDEX = 1e-9;
 const TOL_MODEL = 1e-6;
 
@@ -240,18 +250,18 @@ export function checkModelA(data: DataBundle): Check[] {
   ];
 }
 
-/** 4 · Ridge Model B (rate, unemployment) against the official forecasts. */
+/** 4 · Ridge Model B (the four thesis variables) against the official forecasts. */
 export function checkModelB(data: DataBundle): Check[] {
-  return ["rate", "unemployment"].flatMap((v) => {
+  return THESIS_VARS.flatMap((v) => {
     const { fc } = modelB(data, v);
     const saved = toObjects(rec(data, `model_b_${v}`, `model_b_${v}_forecasts`));
     const c = compareForecasts(fc, saved, "ridge", "ridge");
     const a = compareForecasts(fc, saved, "ridge_A", "ridge_A");
     return [
-      check(`model-b-${v}`, `Ridge Model B (${v}) forecasts`, c.n, c.d, TOL_MODEL, c.ok),
+      check(`model-b-${v}`, `Ridge Model B (${vn(v)}) forecasts`, c.n, c.d, TOL_MODEL, c.ok),
       check(
         `model-b-${v}-A`,
-        `Ridge Model A on the rows shared with Model B (${v})`,
+        `Ridge Model A on the rows shared with Model B (${vn(v)})`,
         a.n,
         a.d,
         TOL_MODEL,
@@ -263,7 +273,7 @@ export function checkModelB(data: DataBundle): Check[] {
 
 /** 5 · Ridge scenario deltas against the official scenarios. */
 export function checkScenarios(data: DataBundle): Check[] {
-  return ["rate", "unemployment"].map((v) => {
+  return THESIS_VARS.map((v) => {
     const { T, inputs } = modelB(data, v);
     const s = scenarios(T, inputs, v, 4);
     const saved = toObjects<Record<string, number | string | boolean>>(
@@ -288,7 +298,53 @@ export function checkScenarios(data: DataBundle): Check[] {
     }
     return check(
       `scenarios-${v}`,
-      `Ridge scenarios (${v}): forecast and change`,
+      `Ridge scenarios (${vn(v)}): forecast and change`,
+      n,
+      d,
+      TOL_MODEL,
+      ok,
+    );
+  });
+}
+
+/** Official ridge scenario of one thesis variable, computed by the engine (its date is the scenario date). */
+export function officialScenario(data: DataBundle, variable: string) {
+  const { T, inputs } = modelB(data, variable);
+  return scenarios(T, inputs, variable, 4);
+}
+
+/** 6 · The official entries of the gradient-boosting menu equal the saved gradient-boosting forecasts. */
+export function checkGbMenu(data: DataBundle): Check[] {
+  const entries: [string, string, string, string][] = [
+    ["official|A|-|4", "model_a", "model_a_forecasts", "Model A"],
+    ...THESIS_VARS.map((v): [string, string, string, string] => [
+      `official|B|${v}|fwd+chg|4`,
+      `model_b_${v}`,
+      `model_b_${v}_forecasts`,
+      `Model B (${vn(v)})`,
+    ]),
+  ];
+  return entries.map(([key, group, name, label]) => {
+    const run = data.gb.runs[key];
+    const saved = toObjects<Record<string, number | string>>(rec(data, group, name));
+    const mine = run ? toObjects<Record<string, number | string>>(run.forecasts) : [];
+    const k = (r: Record<string, number | string>) => `${r["round"]}|${r["region"]}|${r["period"]}`;
+    const byKey = new Map(saved.map((r) => [k(r), r]));
+    let n = 0;
+    let d = 0;
+    let ok = !!run && mine.length === saved.length;
+    for (const r of mine) {
+      const s = byKey.get(k(r));
+      if (!s) {
+        ok = false;
+        continue;
+      }
+      n += 1;
+      d = Math.max(d, Math.abs((r["gb"] as number) - (s["gb"] as number)));
+    }
+    return check(
+      `gb-menu-${key}`,
+      `Gradient-boosting menu, official run: ${label}`,
       n,
       d,
       TOL_MODEL,
@@ -304,5 +360,6 @@ export function runAllChecks(data: DataBundle): Check[] {
     ...checkModelA(data),
     ...checkModelB(data),
     ...checkScenarios(data),
+    ...checkGbMenu(data),
   ];
 }

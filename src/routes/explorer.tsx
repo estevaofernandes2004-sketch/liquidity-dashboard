@@ -21,7 +21,7 @@ import { useSpec } from "@/lib/spec";
 export const Route = createFileRoute("/explorer")({
   head: () => ({
     meta: [
-      { title: "Index explorer · Housing Liquidity Risk Index · Portugal" },
+      { title: "Index explorer · Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content:
@@ -226,7 +226,10 @@ function ExplorerBody({ d }: { d: DataBundle }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
-      <aside className="space-y-5 rounded-lg border border-border bg-card p-4 lg:sticky lg:top-12 lg:self-start">
+      <aside
+        id="design"
+        className="scroll-mt-4 space-y-5 rounded-lg border border-border bg-card p-4 lg:sticky lg:top-12 lg:self-start"
+      >
         <LevelControl
           level={level}
           onChange={setLevel}

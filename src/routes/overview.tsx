@@ -6,11 +6,10 @@ import { TimeChart } from "@/components/viz/TimeChart";
 import type { DataBundle } from "@/engine/types";
 import { MAINLAND_COLOR, regionColor } from "@/lib/palette";
 
-// The home route ships no og:image, so serve-time hosting can inject the project's social preview.
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/overview")({
   head: () => ({
     meta: [
-      { title: "Overview · Housing Liquidity Risk Index · Portugal" },
+      { title: "Overview · Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content: "The mainland housing liquidity risk index and the latest quarter of each region.",

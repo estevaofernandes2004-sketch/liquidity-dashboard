@@ -1,13 +1,14 @@
-# Housing Liquidity Risk Index — dashboard
+# Portugal Housing Liquidity Tool
 
-A public dashboard for the thesis *A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal*
-(Nova SBE Field Lab). It shows the full-window index (regions, mainland, municipalities), its components,
-the forecasting results (Model A, Model B) and the scenarios. Visitors can also re-run the index and the
+A public dashboard for the thesis _A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal_
+(Nova SBE Field Lab; Estêvão Fernandes and António Santos, advisor Miguel Matos). It shows the full-window index (regions, mainland, municipalities), its components,
+the forecasting results (Model A, and Model B with the four thesis variables: mortgage rate, unemployment,
+foreign demand, credit standards) and the scenarios. Visitors can also re-run the index and the
 ridge forecasts with other settings, in their browser.
 
 With the default settings every page shows the thesis results ("Official specification" badge). Any
-change of specification shows a persistent banner — *Exploratory run — not a thesis result. The thesis
-specification was fixed before results were seen.* — with a **Reset to official** button.
+change of specification shows a persistent banner — _Exploratory run — not a thesis result. The thesis
+specification was fixed before results were seen._ — with a **Reset to official** button.
 
 The project is hosted on [Lovable](https://lovable.dev/projects/6b683dad-a5e4-4c43-9518-f7d8983534cd)
 and built here: pushing to `main` syncs it back to Lovable.
@@ -20,15 +21,16 @@ for layout, text and styling.
 
 ## Pages
 
-| Route | Content |
-|---|---|
-| `/` | Overview: mainland index, latest quarter per region, how to read the ruler |
-| `/explorer` | Index explorer: level, components, weights, minimum components, flag threshold, period; heatmap, breadth, ranking |
-| `/components` | The score of each component by unit and quarter |
+| Route          | Content                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`            | Landing page: what the tool is, what you can do, how to read it, credits                                                                    |
+| `/overview`    | Overview: mainland index, latest quarter per region, how to read the ruler                                                                  |
+| `/explorer`    | Index explorer: level, components, weights, minimum components, flag threshold, period; heatmap, breadth, ranking                           |
+| `/components`  | The score of each component by unit and quarter                                                                                             |
 | `/forecasting` | Official Model A / Model B results (ridge and gradient boosting, municipal extension read-only), then an interactive ridge panel (regional) |
-| `/scenarios` | Official scenarios, then your own ridge scenario |
-| `/method` | Sources, rules, naming, data manifest |
-| `/validation` | Hidden page: the engine against the official outputs, in the browser |
+| `/scenarios`   | Official scenarios, then your own ridge scenario                                                                                            |
+| `/method`      | Sources, rules, naming, data manifest                                                                                                       |
+| `/validation`  | Hidden page: the engine against the official outputs, in the browser                                                                        |
 
 Every chart has a table view and PNG and CSV downloads.
 
@@ -37,9 +39,12 @@ Every chart has a table view and PNG and CSV downloads.
 The app reads static JSON files in `public/data/`, written by
 `liquidity_risk_index/export_dashboard_data.ipynb` in the thesis folder. They hold **derived data only**:
 component scores as exact integers on the ruler (`k` and the ruler size `N`; score = k / 2N), the index,
-changes of the macro variables, and the saved model outputs. No raw SIR value (prices, times, discounts,
-listings, sales counts) is in any file: the data is licensed, and anything in a published app can be
-downloaded. The notebook refuses to write a file that contains a raw field.
+changes of the macro variables, and the saved model outputs.
+
+As a precaution (the redistribution terms of the SIR data have not been confirmed, and anything in a
+published app can be downloaded), the app does not contain raw SIR figures. It contains only the component
+scores used in the thesis (each component's mid-ECDF score on the ruler, as produced by `lri_v4.py`). The
+notebook refuses to write a file that contains a raw field.
 
 To regenerate the data after a change in the thesis:
 

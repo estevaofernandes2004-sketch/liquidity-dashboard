@@ -57,17 +57,26 @@ export const VARIABLES: { key: string; label: string; official: boolean; availab
   },
   {
     key: "foreign_investment",
-    label: "Foreign investment (extension point — not included)",
-    official: false,
-    available: false,
+    label: "Foreign demand (direct investment in real estate)",
+    official: true,
+    available: true,
   },
   {
     key: "credit_standards",
-    label: "Credit standards (extension point — not included)",
-    official: false,
-    available: false,
+    label: "Credit standards for housing loans (Bank Lending Survey)",
+    official: true,
+    available: true,
   },
 ];
+
+/** The four Model B variables of the thesis, in the order of the official results. */
+export const THESIS_VARIABLES: { key: string; short: string; author: string; sign: "+" | "−" }[] = [
+  { key: "rate", short: "mortgage rate", author: "Estêvão Fernandes", sign: "+" },
+  { key: "unemployment", short: "unemployment", author: "Estêvão Fernandes", sign: "+" },
+  { key: "foreign_investment", short: "foreign demand", author: "António Santos", sign: "−" },
+  { key: "credit_standards", short: "credit standards", author: "António Santos", sign: "+" },
+];
+export const shortVar = (k: string) => THESIS_VARIABLES.find((v) => v.key === k)?.short ?? k;
 
 export interface Spec {
   components: string[];

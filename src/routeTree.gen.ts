@@ -14,6 +14,7 @@ import { Route as ComponentsRouteImport } from './routes/components'
 import { Route as ExplorerRouteImport } from './routes/explorer'
 import { Route as ForecastingRouteImport } from './routes/forecasting'
 import { Route as MethodRouteImport } from './routes/method'
+import { Route as OverviewRouteImport } from './routes/overview'
 import { Route as ScenariosRouteImport } from './routes/scenarios'
 import { Route as ValidationRouteImport } from './routes/validation'
 
@@ -42,6 +43,11 @@ const MethodRoute = MethodRouteImport.update({
   path: '/method',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OverviewRoute = OverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScenariosRoute = ScenariosRouteImport.update({
   id: '/scenarios',
   path: '/scenarios',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/explorer': typeof ExplorerRoute
   '/forecasting': typeof ForecastingRoute
   '/method': typeof MethodRoute
+  '/overview': typeof OverviewRoute
   '/scenarios': typeof ScenariosRoute
   '/validation': typeof ValidationRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/explorer': typeof ExplorerRoute
   '/forecasting': typeof ForecastingRoute
   '/method': typeof MethodRoute
+  '/overview': typeof OverviewRoute
   '/scenarios': typeof ScenariosRoute
   '/validation': typeof ValidationRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/explorer': typeof ExplorerRoute
   '/forecasting': typeof ForecastingRoute
   '/method': typeof MethodRoute
+  '/overview': typeof OverviewRoute
   '/scenarios': typeof ScenariosRoute
   '/validation': typeof ValidationRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/forecasting'
     | '/method'
+    | '/overview'
     | '/scenarios'
     | '/validation'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/forecasting'
     | '/method'
+    | '/overview'
     | '/scenarios'
     | '/validation'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/explorer'
     | '/forecasting'
     | '/method'
+    | '/overview'
     | '/scenarios'
     | '/validation'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   ExplorerRoute: typeof ExplorerRoute
   ForecastingRoute: typeof ForecastingRoute
   MethodRoute: typeof MethodRoute
+  OverviewRoute: typeof OverviewRoute
   ScenariosRoute: typeof ScenariosRoute
   ValidationRoute: typeof ValidationRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MethodRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/overview': {
+      id: '/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof OverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scenarios': {
       id: '/scenarios'
       path: '/scenarios'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExplorerRoute: ExplorerRoute,
   ForecastingRoute: ForecastingRoute,
   MethodRoute: MethodRoute,
+  OverviewRoute: OverviewRoute,
   ScenariosRoute: ScenariosRoute,
   ValidationRoute: ValidationRoute,
 }

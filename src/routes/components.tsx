@@ -14,7 +14,7 @@ import { COMPONENT_LABEL, COMPONENT_SIGN_NOTE, useSpec } from "@/lib/spec";
 export const Route = createFileRoute("/components")({
   head: () => ({
     meta: [
-      { title: "Components · Housing Liquidity Risk Index · Portugal" },
+      { title: "Components · Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content: "The full-window score of each liquidity component, by region and municipality.",

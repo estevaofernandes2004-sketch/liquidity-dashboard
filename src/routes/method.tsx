@@ -7,7 +7,7 @@ import type { DataBundle } from "@/engine/types";
 export const Route = createFileRoute("/method")({
   head: () => ({
     meta: [
-      { title: "Method & data · Housing Liquidity Risk Index · Portugal" },
+      { title: "Method & data · Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content:
@@ -33,28 +33,35 @@ function MethodPage() {
               source: "SIR — Confidencial Imobiliário",
               content:
                 "Listings and sales by region and municipality: absorption time, % of listings repriced, revision rate, discount",
-              "in this app": "component scores only (licensed data: no raw value is published)",
+              "in this app": "component scores only",
             },
             {
               source: "INE",
-              content:
-                "Housing transactions, completed dwellings, dwelling stock; unemployment (Labour Force Survey)",
+              content: "Housing transactions, completed dwellings, dwelling stock; unemployment",
               "in this app":
                 "turnover score; four-quarter transactions as mainland weights; unemployment changes",
             },
             {
               source: "BPstat (Banco de Portugal)",
               content:
-                "Rate on new housing-loan contracts (12748362) and on new operations (12533735)",
-              "in this app": "changes of the rate (fwd, chg)",
+                "Rate on new housing-loan contracts (12748362) and on new operations (12533735); direct investment in Portuguese real estate (12565842)",
+              "in this app":
+                "changes of the rate (fwd, chg); foreign demand: 100 × log of the four-quarter sum, its changes (fwd, chg)",
             },
             {
               source: "ECB",
-              content: "6-month Euribor",
-              "in this app": "changes of the rate (fwd, chg)",
+              content:
+                "6-month Euribor; Bank Lending Survey, credit standards for housing loans (net percentage)",
+              "in this app":
+                "changes of the rate (fwd, chg); credit standards: mean of the balances (fwd: t+1..t+4, chg: t−3..t), each value assigned to the quarter before its ECB label",
             },
           ]}
         />
+
+        <p>
+          The tool contains index and component scores derived from the source data; raw source
+          values are not included.
+        </p>
 
         <H>The index</H>
         <ul className="list-disc space-y-1 pl-6">
@@ -104,7 +111,9 @@ function MethodPage() {
           <li>
             <b>Model A</b>: 10 inputs, the score of each component at t and its change since t−4.{" "}
             <b>Model B</b> adds one variable as two columns: fwd (its change during the forecast
-            year, a conditional forecast) and chg (its change in the year before).
+            year, a conditional forecast) and chg (its change in the year before). The thesis has
+            four Model B variables: mortgage rate and unemployment (Estêvão Fernandes), foreign
+            demand and credit standards (António Santos).
           </li>
           <li>
             Ridge (α = 1, inputs standardised on the training rows) and gradient boosting (depth 2,

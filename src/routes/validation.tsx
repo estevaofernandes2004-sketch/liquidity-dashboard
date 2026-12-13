@@ -9,7 +9,7 @@ import { runAllChecks } from "@/engine/validation";
 export const Route = createFileRoute("/validation")({
   head: () => ({
     meta: [
-      { title: "Validation · Housing Liquidity Risk Index" },
+      { title: "Validation · Portugal Housing Liquidity Tool" },
       { name: "robots", content: "noindex" },
     ],
   }),

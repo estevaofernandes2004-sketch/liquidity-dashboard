@@ -8,13 +8,16 @@ import { useSpec } from "@/lib/spec";
 import type { DataBundle } from "@/engine/types";
 
 const NAV = [
-  { to: "/", label: "Overview" },
+  { to: "/overview", label: "Overview" },
   { to: "/explorer", label: "Index explorer" },
   { to: "/components", label: "Components" },
   { to: "/forecasting", label: "Forecasting" },
   { to: "/scenarios", label: "Scenarios" },
   { to: "/method", label: "Method & data" },
 ] as const;
+
+/** The Nova SBE logo, used as supplied (public/brand/). */
+export const LOGO_SRC = "/brand/nova-sbe-logo.png";
 
 export const RULER_NOTE =
   "Forecasts are scored on the ruler known at the time of the forecast, so their level is not directly comparable with the index shown on the other pages.";
@@ -51,8 +54,12 @@ export function Header() {
   return (
     <header className="border-b border-border bg-background">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <Link to="/" className="text-lg font-semibold tracking-tight text-foreground">
-          Housing Liquidity Risk Index · Portugal
+        <Link
+          to="/"
+          className="flex items-center gap-3 text-lg font-semibold tracking-tight text-foreground"
+        >
+          <img src={LOGO_SRC} alt="Nova SBE" className="h-9 w-auto" />
+          <span>Portugal Housing Liquidity Tool</span>
         </Link>
         <nav className="flex flex-wrap gap-1" aria-label="Pages">
           {NAV.map((n) => (

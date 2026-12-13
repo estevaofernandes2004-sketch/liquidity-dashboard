@@ -13,12 +13,12 @@ import { i2q, toObjects } from "@/engine/util";
 import { gbRun, runForecast, type ForecastRun } from "@/lib/derive";
 import { fmt4, fmtP, fmtPct, officialTable, type Row } from "@/lib/official";
 import { MODEL_COLOR } from "@/lib/palette";
-import { useSpec, VARIABLES } from "@/lib/spec";
+import { shortVar, THESIS_VARIABLES, useSpec, VARIABLES } from "@/lib/spec";
 
 export const Route = createFileRoute("/forecasting")({
   head: () => ({
     meta: [
-      { title: "Forecasting · Housing Liquidity Risk Index · Portugal" },
+      { title: "Forecasting · Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content:
@@ -80,7 +80,7 @@ function errorRows(rows: Row[], cols: [string, string][]) {
 function OfficialResults({ d }: { d: DataBundle }) {
   const vArows = toObjects<Row>(d.ml.model_a_verdict_recomputed);
   const errA = officialTable(d, "model_a", "model_a_errors");
-  const vars = ["rate", "unemployment"];
+  const vars = THESIS_VARIABLES.map((v) => v.key);
   return (
     <section className="space-y-6">
       <h2 className="text-xl font-semibold">Official results (thesis specification)</h2>
@@ -123,7 +123,7 @@ function OfficialResults({ d }: { d: DataBundle }) {
               return (
                 <ChartFrame
                   key={v}
-                  title={`Model B (${v}): RMSE by round (${m === "ridge" ? "ridge" : "gradient boosting"})`}
+                  title={`Model B (${shortVar(v)}): RMSE by round (${m === "ridge" ? "ridge" : "gradient boosting"})`}
                   subtitle="On the rows shared with Model A."
                   csv={e}
                   csvName={`official_model_b_${v}_errors_${m}`}
@@ -161,7 +161,8 @@ function OfficialResults({ d }: { d: DataBundle }) {
               Success rule: average RMSE over the four judged rounds (2022–2025) at least 10% below
               the comparison, and lower in at least 3 of the 4 rounds. Diebold–Mariano
               (Harvey–Leybourne–Newbold correction) and Clark–West: one-sided p-values, reported
-              next to the rule, not part of it.
+              next to the rule, not part of it. The foreign-demand and credit-standards notebooks
+              report Diebold–Mariano only.
             </p>
             <div className="overflow-x-auto">
               <AutoTable
@@ -174,7 +175,7 @@ function OfficialResults({ d }: { d: DataBundle }) {
                   })),
                   ...vars.flatMap((v) =>
                     verdictRows(officialTable(d, `model_b_${v}`, `model_b_${v}_verdict`), m).map(
-                      (r) => ({ model: `Model B (${v})`, ...r }),
+                      (r) => ({ model: `Model B (${shortVar(v)})`, ...r }),
                     ),
                   ),
                 ]}
@@ -199,8 +200,9 @@ function OfficialResults({ d }: { d: DataBundle }) {
         <div className="mt-4 space-y-4 text-sm">
           <p className="text-muted-foreground">
             Model A uses eight inputs (four components, no turnover). Regional unemployment enters
-            each municipality with its region's value (AM Porto: Norte). The regional result is the
-            main one.
+            each municipality with its region's value (AM Porto: Norte); the national variables
+            (mortgage rate, foreign demand, credit standards) enter every municipality with the same
+            value. The regional result is the main one.
           </p>
           <h4 className="font-medium">Model A, municipal — errors by round</h4>
           <AutoTable
@@ -212,7 +214,7 @@ function OfficialResults({ d }: { d: DataBundle }) {
           />
           {vars.map((v) => (
             <div key={v} className="space-y-2">
-              <h4 className="font-medium">Model B ({v}), municipal — verdicts</h4>
+              <h4 className="font-medium">Model B ({shortVar(v)}), municipal — verdicts</h4>
               <AutoTable
                 rows={(["ridge", "gb"] as const).flatMap((m) =>
                   verdictRows(

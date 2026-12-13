@@ -7,16 +7,17 @@ import { Note, Page, RULER_NOTE, WithData } from "@/components/layout/Shell";
 import { GroupedBars } from "@/components/viz/Bars";
 import { AutoTable, ChartFrame } from "@/components/viz/ChartFrame";
 import type { DataBundle } from "@/engine/types";
+import { officialScenario } from "@/engine/validation";
 import { i2q, toObjects } from "@/engine/util";
 import { gbRun, runForecast, type ForecastRun } from "@/lib/derive";
 import { fmt4, officialTable, type Row } from "@/lib/official";
 import { regionColor } from "@/lib/palette";
-import { useSpec, VARIABLES } from "@/lib/spec";
+import { shortVar, THESIS_VARIABLES, useSpec, VARIABLES } from "@/lib/spec";
 
 export const Route = createFileRoute("/scenarios")({
   head: () => ({
     meta: [
-      { title: "Scenarios · Housing Liquidity Risk Index · Portugal" },
+      { title: "Scenarios · Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content:
@@ -65,15 +66,21 @@ function Body({ d }: { d: DataBundle }) {
   );
   const regions = d.cube.regions;
   const bars = regions.map((r) => ({ key: r, label: r, color: regionColor(r) }));
+  const officialDates = useMemo(
+    () =>
+      Object.fromEntries(
+        THESIS_VARIABLES.map(({ key }) => [key, officialScenario(d, key)?.date ?? null]),
+      ) as Record<string, number | null>,
+    [d],
+  );
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">
-          Official scenarios (thesis specification, forecast date 2026Q2)
-        </h2>
+        <h2 className="text-xl font-semibold">Official scenarios (thesis specification)</h2>
         <div className="grid gap-4 xl:grid-cols-2">
-          {["rate", "unemployment"].flatMap((v) =>
+          {THESIS_VARIABLES.flatMap(({ key: v }) =>
             (["ridge", "gb"] as const).map((m) => {
+              const date = officialDates[v] ?? null;
               const t = officialTable(d, `model_b_${v}`, `model_b_${v}_scenarios`);
               const rows = t.map((x) => ({
                 shock: x["shock (SD)"] as number,
@@ -84,8 +91,8 @@ function Body({ d }: { d: DataBundle }) {
               return (
                 <ChartFrame
                   key={`${v}-${m}`}
-                  title={`Model B (${v}), ${m === "ridge" ? "ridge" : "gradient boosting"} — official run`}
-                  subtitle="Change in the forecast index against the no-shock scenario, by region; ⚠ marks shocks outside the training range."
+                  title={`Model B (${shortVar(v)}), ${m === "ridge" ? "ridge" : "gradient boosting"} — official run`}
+                  subtitle={`${date === null ? "" : `Scenario date ${i2q(date)} (forecast for ${i2q(date + 4)}). `}Change in the forecast index against the no-shock scenario, by region; ⚠ marks shocks outside the training range.`}
                   csv={t}
                   csvName={`official_scenarios_${v}_${m}`}
                   legend={bars.map((b) => ({ label: b.label, color: b.color }))}

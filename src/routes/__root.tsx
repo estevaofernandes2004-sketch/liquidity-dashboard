@@ -82,14 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Housing Liquidity Risk Index · Portugal" },
+      { title: "Portugal Housing Liquidity Tool" },
       {
         name: "description",
         content:
           "A machine-learning-based housing liquidity risk index for mainland Portugal: regions, municipalities, forecasts and scenarios (Nova SBE thesis).",
       },
       { name: "author", content: "Estêvão Fernandes and António Santos" },
-      { property: "og:title", content: "Housing Liquidity Risk Index · Portugal" },
+      { property: "og:title", content: "Portugal Housing Liquidity Tool" },
       {
         property: "og:description",
         content: "Housing liquidity risk index for mainland Portugal (Nova SBE thesis).",
