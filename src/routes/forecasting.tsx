@@ -19,6 +19,10 @@ export const Route = createFileRoute("/forecasting")({
   head: () => ({
     meta: [
       { title: "Forecasting · Portugal Housing Liquidity Tool" },
+      { property: "og:title", content: "Forecasting · Portugal Housing Liquidity Tool" },
+      { property: "og:description", content: "Model A and Model B forecasts of liquidity one year ahead, official results and an interactive ridge panel." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:

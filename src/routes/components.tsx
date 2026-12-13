@@ -15,6 +15,10 @@ export const Route = createFileRoute("/components")({
   head: () => ({
     meta: [
       { title: "Components · Portugal Housing Liquidity Tool" },
+      { property: "og:title", content: "Components · Portugal Housing Liquidity Tool" },
+      { property: "og:description", content: "The full-window score of each liquidity component, by region and municipality." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content: "The full-window score of each liquidity component, by region and municipality.",

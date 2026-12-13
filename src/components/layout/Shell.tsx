@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { BadgeCheck, FlaskConical, RotateCcw } from "lucide-react";
-import type { ReactNode } from "react";
+import { BadgeCheck, FlaskConical, Menu, RotateCcw, X } from "lucide-react";
+import { useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { useData } from "@/lib/data";
@@ -51,22 +51,50 @@ export function SpecStatus() {
 }
 
 export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   return (
-    <header className="border-b border-border bg-background">
+    <header
+      className="border-b border-border bg-background"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && menuOpen) {
+          setMenuOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+    >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link
           to="/"
-          className="flex items-center gap-3 text-lg font-semibold tracking-tight text-foreground"
+          className="flex min-w-0 flex-1 items-center gap-3 text-sm font-semibold text-foreground md:flex-none md:text-lg"
+          onClick={() => setMenuOpen(false)}
         >
-          <img src={LOGO_SRC} alt="Nova SBE" className="h-9 w-auto" />
-          <span>Portugal Housing Liquidity Tool</span>
+          <img src={LOGO_SRC} alt="Nova SBE" className="h-9 w-auto shrink-0" />
+          <span className="min-w-0">Portugal Housing Liquidity Tool</span>
         </Link>
-        <nav className="flex flex-wrap gap-1" aria-label="Pages">
+        <Button
+          ref={menuButton}
+          variant="ghost"
+          size="icon"
+          className="size-11 shrink-0 md:hidden"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="page-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X aria-hidden /> : <Menu aria-hidden />}
+        </Button>
+        <nav
+          id="page-navigation"
+          className={`${menuOpen ? "flex" : "hidden"} w-full flex-col gap-1 border-t border-border pt-2 md:flex md:w-auto md:flex-row md:flex-wrap md:border-0 md:pt-0`}
+          aria-label="Pages"
+        >
           {NAV.map((n) => (
             <Link
               key={n.to}
               to={n.to}
-              className="rounded-md px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+              className="rounded-md px-3 py-3 text-sm text-muted-foreground hover:bg-muted hover:text-foreground md:py-1.5"
+              onClick={() => setMenuOpen(false)}
               activeProps={{ className: "bg-muted text-foreground font-medium" }}
               activeOptions={{ exact: true }}
             >

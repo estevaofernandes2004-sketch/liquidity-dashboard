@@ -16,6 +16,10 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Portugal Housing Liquidity Tool" },
+      { property: "og:title", content: "Portugal Housing Liquidity Tool" },
+      { property: "og:description", content: "How easily do homes sell in mainland Portugal, region by region, from 2015 to 2026? A tool built on a housing liquidity index (Nova SBE Field Lab thesis)." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:

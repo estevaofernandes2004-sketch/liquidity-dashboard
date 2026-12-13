@@ -18,6 +18,10 @@ export const Route = createFileRoute("/scenarios")({
   head: () => ({
     meta: [
       { title: "Scenarios · Portugal Housing Liquidity Tool" },
+      { property: "og:title", content: "Scenarios · Portugal Housing Liquidity Tool" },
+      { property: "og:description", content: "How the final-round Model B forecast of liquidity changes under shocks to one macro variable." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       {
         name: "description",
         content:
