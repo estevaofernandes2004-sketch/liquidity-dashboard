@@ -150,8 +150,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-4 text-xs text-muted-foreground">
         Nova SBE Field Lab thesis —{" "}
         <i>A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal</i>. Study window
-        2015Q1–2026Q2, mainland Portugal. Sources: SIR/Confidencial Imobiliário (component scores
-        only), INE, BPstat, ECB.
+        2015Q1–2026Q2, mainland Portugal. Sources: Confidencial Imobiliário (SIR – Sistema de
+        Informação Residencial) (component scores only), INE, BPstat, ECB.
       </div>
     </footer>
   );

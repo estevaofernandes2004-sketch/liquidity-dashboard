@@ -148,7 +148,10 @@ function Landing() {
           <i>A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal</i>.
         </p>
         <p>Authors: Estêvão Fernandes and António Santos. Advisor: Miguel Matos.</p>
-        <p>Data: INE, SIR – Confidencial Imobiliário, Banco de Portugal (BPstat), ECB.</p>
+        <p>
+          Data: INE, Confidencial Imobiliário (SIR – Sistema de Informação Residencial), Banco de
+          Portugal (BPstat), ECB.
+        </p>
       </section>
     </main>
   );

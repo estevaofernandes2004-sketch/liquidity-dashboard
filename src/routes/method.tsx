@@ -38,7 +38,7 @@ function MethodPage() {
         <AutoTable
           rows={[
             {
-              source: "SIR — Confidencial Imobiliário",
+              source: "Confidencial Imobiliário (SIR – Sistema de Informação Residencial)",
               content:
                 "Listings and sales by region and municipality: absorption time, % of listings repriced, revision rate, discount",
               "in this app": "component scores only",
