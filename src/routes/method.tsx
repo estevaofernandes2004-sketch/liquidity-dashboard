@@ -9,7 +9,11 @@ export const Route = createFileRoute("/method")({
     meta: [
       { title: "Method & data · Portugal Housing Liquidity Tool" },
       { property: "og:title", content: "Method & data · Portugal Housing Liquidity Tool" },
-      { property: "og:description", content: "Sources, rules, naming and the data manifest of the Liquidity Risk Index dashboard." },
+      {
+        property: "og:description",
+        content:
+          "Sources, rules, naming and the data manifest of the Liquidity Risk Index dashboard.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {

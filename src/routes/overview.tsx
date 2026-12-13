@@ -11,7 +11,10 @@ export const Route = createFileRoute("/overview")({
     meta: [
       { title: "Overview · Portugal Housing Liquidity Tool" },
       { property: "og:title", content: "Overview · Portugal Housing Liquidity Tool" },
-      { property: "og:description", content: "The mainland housing liquidity risk index and the latest quarter of each region." },
+      {
+        property: "og:description",
+        content: "The mainland housing liquidity risk index and the latest quarter of each region.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {

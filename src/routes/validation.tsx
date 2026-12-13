@@ -11,10 +11,18 @@ export const Route = createFileRoute("/validation")({
     meta: [
       { title: "Validation · Portugal Housing Liquidity Tool" },
       { property: "og:title", content: "Validation · Portugal Housing Liquidity Tool" },
-      { property: "og:description", content: "Validation checks comparing Portugal Housing Liquidity Tool calculations with official thesis results." },
+      {
+        property: "og:description",
+        content:
+          "Validation checks comparing Portugal Housing Liquidity Tool calculations with official thesis results.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "description", content: "Validation checks comparing Portugal Housing Liquidity Tool calculations with official thesis results." },
+      {
+        name: "description",
+        content:
+          "Validation checks comparing Portugal Housing Liquidity Tool calculations with official thesis results.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),

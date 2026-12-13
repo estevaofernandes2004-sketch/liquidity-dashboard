@@ -23,7 +23,11 @@ export const Route = createFileRoute("/explorer")({
     meta: [
       { title: "Index explorer · Portugal Housing Liquidity Tool" },
       { property: "og:title", content: "Index explorer · Portugal Housing Liquidity Tool" },
-      { property: "og:description", content: "Rebuild the full-window index with other components, weights and rules, by region and municipality." },
+      {
+        property: "og:description",
+        content:
+          "Rebuild the full-window index with other components, weights and rules, by region and municipality.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       {
