@@ -132,6 +132,10 @@ function Landing() {
       {/* credits */}
       <section className="mt-12 border-t border-border pt-6 text-base text-muted-foreground">
         <p>
+          This tool is a by-product of the master's thesis written by Estêvão Fernandes and António
+          Santos at Nova SBE (Field Lab), under the supervision of Miguel Matos.
+        </p>
+        <p>
           Nova SBE Field Lab thesis,{" "}
           <i>A Machine Learning-Based Real Estate Liquidity Risk Index for Portugal</i>.
         </p>

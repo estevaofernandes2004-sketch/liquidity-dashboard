@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Page, WithData } from "@/components/layout/Shell";
 import { AutoTable } from "@/components/viz/ChartFrame";
@@ -146,6 +146,22 @@ function MethodPage() {
         </p>
       </div>
       <WithData>{(d) => <Manifest d={d} />}</WithData>
+      <section className="mt-8 max-w-4xl space-y-3 text-base leading-relaxed text-foreground">
+        <H>How this tool was built</H>
+        <p>
+          The tool was built by the authors with AI assistance. The application was developed with
+          Claude Code (Anthropic), from the thesis code and data, and is hosted and published with
+          Lovable. The data shown is exported from the thesis notebooks by a dedicated export
+          notebook; no figure is entered by hand. Every calculation in the tool reproduces the
+          thesis code: the default view matches the thesis results exactly, which is checked by
+          automated tests and by a{" "}
+          <Link to="/validation" className="underline underline-offset-2">
+            validation page
+          </Link>
+          . Gradient-boosting results and significance tests come from runs precomputed with the
+          thesis code.
+        </p>
+      </section>
     </Page>
   );
 }
